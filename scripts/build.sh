@@ -9,6 +9,7 @@ APP=build/Chitter.app
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/Chitter" "$APP/Contents/MacOS/Chitter"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 [ -d Resources/Fixtures ] && cp -R Resources/Fixtures "$APP/Contents/Resources/Fixtures" || true
 for b in "$BIN"/*.bundle; do [ -e "$b" ] && cp -R "$b" "$APP/Contents/Resources/" || true; done
 python3 scripts/xcstrings_to_lproj.py Resources/Localizable.xcstrings "$APP/Contents/Resources" >/dev/null

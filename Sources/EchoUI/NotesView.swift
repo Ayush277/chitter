@@ -19,9 +19,9 @@ public struct NotesView: View {
     @FocusState private var searchFocused: Bool
     public init(vm: NotesViewModel) { self.vm = vm }
 
-    var bg: Color { Tokens.black.color }
-    var surface: Color { Tokens.surface.color }
-    var fg: Color { Tokens.text.color }
+    var bg: Color { Tokens.ink.color }
+    var surface: Color { Tokens.panel.color }
+    var fg: Color { Tokens.cream.color }
 
     public var body: some View {
         HStack(spacing: 0) {
@@ -38,7 +38,7 @@ public struct NotesView: View {
         }
         .background(bg)
         .frame(minWidth: 1000, minHeight: 600)
-        .neonRoot()
+        .popRoot()
         .background(Button("Find") { searchFocused = true }.keyboardShortcut("f", modifiers: .command).opacity(0).accessibilityHidden(true))
         .onAppear { vm.startAutoRefresh(); vm.refreshEngineLabel() }
         .onDisappear { vm.stopAutoRefresh() }
@@ -51,12 +51,14 @@ struct Spool: View {
     var searchFocused: FocusState<Bool>.Binding
     let surface: Color, fg: Color
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                Mascot().frame(width: 42, height: 35)
+                Text("CHITTER").font(.display(21)).tracking(-0.6)
+            }.accessibilityElement(children: .combine)
             TextField("Search all meetings", text: $vm.searchText)
-                .textFieldStyle(.plain)
-                .padding(.horizontal, 12).padding(.vertical, 7)
-                .background(Capsule(style: .circular).fill(Tokens.raised.color))
-                .overlay(Capsule(style: .circular).strokeBorder(Tokens.cyan.color.opacity(searchFocused.wrappedValue ? 0.95 : 0.4), lineWidth: 1.2).allowsHitTesting(false))
+                .popField()
+                .overlay(Capsule(style: .circular).strokeBorder(Tokens.pink.color.opacity(searchFocused.wrappedValue ? 1 : 0), lineWidth: 1.5).allowsHitTesting(false))
                 .focused(searchFocused)
                 .accessibilityLabel("Search all meetings")
             if !vm.hits.isEmpty {
@@ -71,19 +73,18 @@ struct Spool: View {
                     }.buttonStyle(.plain).accessibilityLabel("Match in line \(h.lineID): \(h.text)")
                 }.listStyle(.plain).scrollContentBackground(.hidden)
             } else {
-                Text("Meetings").font(.headline).foregroundStyle(fg)
+                PopLabel("Meetings").padding(.top, 4)
                 List {
                     ForEach(vm.meetings, id: \.id) { m in
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(m.title).font(.system(.body, design: .rounded))
-                            Text(m.startedAt.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary)
+                            Text(m.title).font(.system(.body).weight(.bold))
+                            Text(m.startedAt.formatted(date: .abbreviated, time: .shortened)).font(.caption).opacity(0.7)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 10).padding(.vertical, 8)
+                        .padding(.horizontal, 12).padding(.vertical, 9)
+                        .foregroundStyle(vm.selectedID == m.id ? Tokens.ink.color : Tokens.cream.color)
                         .background(RoundedRectangle(cornerRadius: Tokens.Radius.small, style: .continuous)
-                            .fill(vm.selectedID == m.id ? Tokens.cyan.color.opacity(0.14) : Tokens.raised.color))
-                        .overlay(RoundedRectangle(cornerRadius: Tokens.Radius.small, style: .continuous)
-                            .strokeBorder(Tokens.cyan.color.opacity(vm.selectedID == m.id ? 0.9 : 0.18), lineWidth: 1.2))
+                            .fill(vm.selectedID == m.id ? Tokens.pink.color : Tokens.raised.color))
                         .contentShape(Rectangle())
                         .onTapGesture { vm.selectedID = m.id }
                         .listRowSeparator(.hidden).listRowBackground(Color.clear)
@@ -106,7 +107,7 @@ struct Warp: View {
     let fg: Color, surface: Color
     var body: some View {
         VStack(spacing: 0) {
-            NeonSegmented("Transcript shows both languages, the translation, or the original",
+            PopSegmented("Transcript shows both languages, the translation, or the original",
                           options: SubtitleMode.allCases.map { ($0, $0.label) }, selection: $vm.transcriptMode)
                 .frame(maxWidth: 340).padding(.top, 10)
             list
@@ -144,9 +145,9 @@ struct WarpRow: View {
         let thread = Tokens.thread(seg.speaker)
         HStack(alignment: .top, spacing: 10) {
             VStack(spacing: 2) {   // the speaker "thread" gutter (shape + colour, never colour alone)
-                Text(Tokens.speakerInitial(seg.speaker)).font(.system(size: 10, weight: .bold, design: .rounded))
-                    .foregroundStyle(Tokens.black.color).frame(width: 18, height: 18)
-                    .background(Circle().fill(thread.color).shadow(color: thread.color.opacity(0.8), radius: 5))
+                Text(Tokens.speakerInitial(seg.speaker)).font(.system(size: 10, weight: .bold, design: .default))
+                    .foregroundStyle(Tokens.ink.color).frame(width: 18, height: 18)
+                    .background(Circle().fill(thread.color))
                 Capsule(style: .circular).fill(thread.color.opacity(0.8)).frame(width: 3)
             }.frame(width: 22)
             VStack(alignment: .leading, spacing: 3) {
@@ -162,16 +163,16 @@ struct WarpRow: View {
                         .foregroundStyle(fg)
                 }
                 if let t = shown.translation {
-                    Text(t).font(.system(size: big ? 22 : 14, design: .rounded)).foregroundStyle(Tokens.mint.color)
+                    Text(t).font(.system(size: big ? 22 : 14, weight: .semibold)).foregroundStyle(Tokens.lime.color)
                 }
             }
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 14).padding(.vertical, 6)
         .background(RoundedRectangle(cornerRadius: Tokens.Radius.small, style: .continuous)
-            .fill(active ? Tokens.magenta.color.opacity(0.18) : Color.clear))
+            .fill(active ? Tokens.pink.color.opacity(0.17) : Color.clear))
         .overlay(RoundedRectangle(cornerRadius: Tokens.Radius.small, style: .continuous)
-            .strokeBorder(Tokens.magenta.color.opacity(active ? 0.85 : 0), lineWidth: 1.5).allowsHitTesting(false))
+            .strokeBorder(Tokens.pink.color.opacity(active ? 1 : 0), lineWidth: 2).allowsHitTesting(false))
         .padding(.horizontal, 8)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Line \(seg.id), speaker \(Tokens.speakerInitial(seg.speaker)): \(seg.text)")
@@ -182,9 +183,8 @@ struct InterpretedTag: View {
     var body: some View {
         Text("You · Interpreted").font(.caption2.weight(.semibold))
             .padding(.horizontal, 6).padding(.vertical, 1)
-            .foregroundStyle(Tokens.yellow.color)
-            .background(Capsule(style: .circular).fill(Tokens.yellow.color.opacity(0.14)))
-            .overlay(Capsule(style: .circular).strokeBorder(Tokens.yellow.color.opacity(0.6), lineWidth: 1))
+            .foregroundStyle(Tokens.ink.color)
+            .background(Capsule(style: .circular).fill(Tokens.lime.color))
     }
 }
 
@@ -201,6 +201,7 @@ struct Weft: View {
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
                     Button(vm.isGenerating ? "Writing notes…" : "Write notes") { vm.generateNotes() }
+                        .buttonStyle(PopButtonStyle(prominent: true))
                         .disabled(vm.isGenerating || vm.segments.isEmpty).keyboardShortcut("g", modifiers: .command)
                         .accessibilityHint("Creates a summary, decisions and action items from the transcript")
                     Button("Copy as Markdown") {
@@ -214,7 +215,7 @@ struct Weft: View {
                 }
                 if !vm.engineName.isEmpty { Text("Notes engine: \(vm.engineName)").font(.caption).foregroundStyle(fg.opacity(0.65)) }
                 if let n = vm.notes, !n.isEmpty {
-                    if !n.summary.isEmpty { section("Summary") { Text(n.summary).font(.system(.body, design: .rounded)).foregroundStyle(fg) } }
+                    if !n.summary.isEmpty { section("Summary") { Text(n.summary).font(.body).foregroundStyle(fg) } }
                     if !n.decisions.isEmpty {
                         section("Decisions") { ForEach(Array(n.decisions.enumerated()), id: \.offset) { i, d in
                             item(id: "d\(i)", text: d.text, lines: d.lines, meta: nil) } }
@@ -246,24 +247,30 @@ struct Weft: View {
 
     func section<C: View>(_ title: String, @ViewBuilder _ content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.system(.title3, design: .rounded).weight(.semibold)).foregroundStyle(fg).accessibilityAddTraits(.isHeader)
+            Text(title).font(.display(20)).tracking(-0.4).foregroundStyle(fg).accessibilityAddTraits(.isHeader)
             content()
         }
     }
 
     func item(id: String, text: String, lines: [Int], meta: String?) -> some View {
-        Button { vm.click(lines) } label: {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(text).multilineTextAlignment(.leading).foregroundStyle(fg)
+        let on = vm.activeLines == lines
+        let decision = id.hasPrefix("d")
+        // Decisions are cream cards, actions dark ones; whichever is pulled turns pink.
+        let dark = !on && !decision
+        return Button { vm.click(lines) } label: {
+            VStack(alignment: .leading, spacing: 5) {
+                Text(text).font(.system(.body).weight(.semibold)).multilineTextAlignment(.leading)
+                    .foregroundStyle(dark ? fg : Tokens.ink.color)
                 HStack(spacing: 6) {
-                    if let meta, !meta.isEmpty { Text(meta).font(.caption).foregroundStyle(Tokens.mint.color) }
-                    Text(lines.map { "L\($0)" }.joined(separator: " ")).font(.system(.caption2, design: .monospaced)).foregroundStyle(fg.opacity(0.55))
+                    if let meta, !meta.isEmpty { Text(meta).font(.caption.weight(.semibold)).foregroundStyle(dark ? Tokens.lime.color : Tokens.ink.color) }
+                    Text(lines.map { "L\($0)" }.joined(separator: " ")).font(.system(.caption2, design: .monospaced))
+                        .foregroundStyle(dark ? Tokens.muted.color : on ? Tokens.ink.color : Tokens.pinkDeep.color)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(8)
-            .neonCard(vm.activeLines == lines ? Tokens.magenta.color : Tokens.violet.color, radius: Tokens.Radius.small,
-                      fill: vm.activeLines == lines ? Tokens.magenta.color.opacity(0.16) : Tokens.raised.color)
+            .padding(12)
+            .popCard(on ? Tokens.pink.color : decision ? Tokens.cream.color : Tokens.raised.color, radius: Tokens.Radius.small,
+                     edge: dark ? Tokens.lime.color.opacity(0.55) : Tokens.ink.color, lineWidth: 1.5, pop: true)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -299,8 +306,7 @@ struct ThreadOverlay: View {
                         let r = geo[a]
                         ThreadShape(from: CGPoint(x: item.minX, y: item.midY), to: CGPoint(x: r.maxX - 6, y: r.midY))
                             .trim(from: 0, to: progress)
-                            .stroke(Tokens.magenta.color, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
-                            .shadow(color: Tokens.magenta.color.opacity(0.9), radius: 6)
+                            .stroke(Tokens.pink.color, style: StrokeStyle(lineWidth: 3.5, lineCap: .round))
                     }
                 }
             }

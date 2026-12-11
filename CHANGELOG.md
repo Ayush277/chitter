@@ -5,6 +5,7 @@
 **Extension:** single recogniser per call, "Caption this tab", visible error messages.
 **Design:** "Neon Night" theme (black, neon accents, rounded shapes) across the app, extension, website, graphics and videos. Dark only.
 **Website:** redesigned with a shorter, clearer page: large type, a mascot, three features, three steps, one video and an honest tested / not-yet list.
+**New look:** the app and extension now match the website (pink, lime, violet and cream; pill buttons, solid shadows, heavy headings), with the mascot and a new app icon.
 **Video:** vertical explainer reel (`video/reel/build.sh`).
 **Wording:** the project is described as free, with its source on GitHub (it has no license, so it is not called open source). Both site videos re-rendered.
 

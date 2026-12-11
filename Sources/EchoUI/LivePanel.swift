@@ -13,13 +13,25 @@ struct LiveTranscriptView: View {
     @ObservedObject var model: LiveTranscriptModel
     var body: some View {
         VStack(spacing: 0) {
-            NeonSegmented("Live transcript shows both languages, the translation, or the original",
-                          options: SubtitleMode.allCases.map { ($0, $0.label) }, selection: $model.mode)
+            HStack(spacing: 8) {
+                Mascot().frame(width: 38, height: 32)
+                Text("CHITTER").font(.display(17)).tracking(-0.4)
+                Spacer()
+                Circle().fill(Tokens.lime.color).frame(width: 7, height: 7)
+                PopLabel("Live", color: Tokens.lime.color)
+            }.padding(.horizontal, 14).padding(.top, 10).accessibilityElement(children: .combine)
+            PopSegmented("Live transcript shows both languages, the translation, or the original",
+                         options: SubtitleMode.allCases.map { ($0, $0.label) }, selection: $model.mode)
                 .padding(10)
             ScrollViewReader { proxy in
                 ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 12) {
-                        if model.lines.isEmpty { Text("Lines appear here while Chitter is listening.").font(.callout).foregroundStyle(Tokens.textDim.color) }
+                    LazyVStack(alignment: .leading, spacing: 10) {
+                        if model.lines.isEmpty {
+                            VStack(spacing: 12) {
+                                Mascot().frame(width: 150, height: 125)
+                                Text("Lines appear here while Chitter is listening.").font(.callout).foregroundStyle(Tokens.muted.color).multilineTextAlignment(.center)
+                            }.frame(maxWidth: .infinity).padding(.top, 40)
+                        }
                         ForEach(model.lines) { s in row(s).id(s.id) }
                     }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.bottom, 12)
                 }
@@ -27,22 +39,24 @@ struct LiveTranscriptView: View {
             }
         }
         .frame(minWidth: 260, minHeight: 300)
-        .neonRoot()
+        .popRoot()
     }
 
     func row(_ s: Segment) -> some View {
         let shown = model.mode.visible(original: s.text, translation: s.translation)
-        return VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 6) {
-                Text(String(format: "%02d:%02d", Int(s.start) / 60, Int(s.start) % 60)).font(.system(.caption2, design: .monospaced)).foregroundStyle(.secondary)
+        return VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 7) {
+                Text(Tokens.speakerInitial(s.speaker)).font(.system(size: 10, weight: .heavy)).foregroundStyle(Tokens.ink.color)
+                    .frame(width: 22, height: 16).background(Capsule(style: .circular).fill(Tokens.thread(s.speaker).color))
+                Text(String(format: "%02d:%02d", Int(s.start) / 60, Int(s.start) % 60)).font(.system(.caption2, design: .monospaced)).foregroundStyle(Tokens.muted.color)
                 if s.interpreted == true { InterpretedTag() } else if s.speaker == 1 { Text("You").font(.caption2.weight(.semibold)) }
             }
-            if let o = shown.original { Text(o).font(.callout).foregroundStyle(shown.translation == nil ? Tokens.text.color : Tokens.textDim.color) }
-            if let t = shown.translation { Text(t).font(.system(.body, design: .rounded).weight(.medium)).foregroundStyle(Tokens.mint.color) }
+            if let o = shown.original { Text(o).font(.callout).foregroundStyle(shown.translation == nil ? Tokens.cream.color : Tokens.muted.color) }
+            if let t = shown.translation { Text(t).font(.system(.body).weight(.bold)).foregroundStyle(Tokens.lime.color) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(10)
-        .neonCard(Tokens.thread(s.speaker).color, radius: Tokens.Radius.small)
+        .padding(12)
+        .popCard(radius: Tokens.Radius.card)
         .textSelection(.enabled)
         .accessibilityElement(children: .combine)
     }
@@ -69,7 +83,7 @@ public final class LiveTranscriptPanel {
             p.sharingType = .none
             p.contentView = NSHostingView(rootView: LiveTranscriptView(model: model))
             if let f = NSScreen.main?.visibleFrame { p.setFrameOrigin(NSPoint(x: f.maxX - 356, y: f.midY - 280)) }
-            NeonWindow.apply(to: p)
+            PopWindow.apply(to: p)
             panel = p
         }
         panel?.orderFrontRegardless()

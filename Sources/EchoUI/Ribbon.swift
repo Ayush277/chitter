@@ -39,38 +39,37 @@ struct RibbonView: View {
         let big = model.accessibilityMode
         let thread = Tokens.thread(model.speaker)
         let shown = model.mode.visible(original: model.original, translation: model.translation)
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .center, spacing: 9) {
                 Text(Tokens.speakerInitial(model.speaker))
-                    .font(.system(size: big ? 18 : 11, weight: .bold, design: .rounded))
-                    .foregroundStyle(Tokens.black.color)
-                    .frame(width: big ? 28 : 18, height: big ? 28 : 18)
-                    .background(Circle().fill(thread.color).shadow(color: thread.color.opacity(0.9), radius: 6))
+                    .font(.system(size: big ? 18 : 11, weight: .heavy))
+                    .foregroundStyle(Tokens.ink.color)
+                    .frame(width: big ? 38 : 26, height: big ? 28 : 19)
+                    .background(Capsule(style: .circular).fill(thread.color))
                     .accessibilityHidden(true)
                 if let original = shown.original {
                     Text(original)
                         .font(.system(size: big ? 28 : 15))
-                        .foregroundStyle(Tokens.textDim.color)
+                        .foregroundStyle(Tokens.muted.color)
                         .lineLimit(2)
                 }
             }
             if let translation = shown.translation {
                 Text(translation)
-                    .font(.system(size: big ? 34 : 20, weight: .medium, design: .rounded))
-                    .foregroundStyle(shown.original == nil ? Tokens.text.color : Tokens.mint.color)
+                    .font(.system(size: big ? 34 : 20, weight: .bold))
+                    .foregroundStyle(shown.original == nil ? Tokens.cream.color : Tokens.lime.color)
                     .lineLimit(3)
             }
             GeometryReader { g in
-                Capsule(style: .circular).fill(LinearGradient(colors: [thread.color, Tokens.magenta.color], startPoint: .leading, endPoint: .trailing))
-                    .frame(width: g.size.width * (model.isFinal ? 1 : 0.4), height: 3)
-                    .shadow(color: thread.color.opacity(0.9), radius: 4)
+                Capsule(style: .circular).fill(thread.color)
+                    .frame(width: g.size.width * (model.isFinal ? 1 : 0.4), height: 4)
                     .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: model.isFinal)
-            }.frame(height: 3)
+            }.frame(height: 4)
         }
-        .padding(.horizontal, 18).padding(.vertical, 12)
-        .neonCard(thread.color, radius: Tokens.Radius.panel, fill: Tokens.black.color.opacity(0.9))
+        .padding(.horizontal, 22).padding(.vertical, 14)
+        .popCard(Tokens.ink.color.opacity(0.95), radius: Tokens.Radius.panel, edge: Tokens.cream.color.opacity(0.85), lineWidth: 2, pop: true)
         .frame(maxWidth: big ? 1100 : 820)
-        .padding(10)      // room for the glow
+        .padding(10)      // room for the shadow
         .opacity(model.visible ? (model.hovering ? 0.15 : 1) : 0)
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: model.visible)
         .accessibilityElement(children: .combine)

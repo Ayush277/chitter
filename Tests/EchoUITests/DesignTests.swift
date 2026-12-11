@@ -4,18 +4,19 @@ import EchoCore
 import EchoNotes
 @testable import EchoUI
 
-/// Body-text pairs must meet WCAG AA (4.5:1), including every neon colour used as text.
+/// Body-text pairs must meet WCAG AA (4.5:1), including every accent used as text.
 @Test func bodyTextPairsMeetAA() {
-    let backgrounds: [(String, Tokens.Hex)] = [("black", Tokens.black), ("surface", Tokens.surface), ("raised", Tokens.raised)]
-    let texts: [(String, Tokens.Hex)] = [("text", Tokens.text), ("dim", Tokens.textDim), ("cyan", Tokens.cyan), ("magenta", Tokens.magenta),
-        ("mint", Tokens.mint), ("yellow", Tokens.yellow), ("red", Tokens.red), ("violet", Tokens.violet), ("orange", Tokens.orange)]
+    let backgrounds: [(String, Tokens.Hex)] = [("ink", Tokens.ink), ("panel", Tokens.panel), ("raised", Tokens.raised)]
+    let texts: [(String, Tokens.Hex)] = [("cream", Tokens.cream), ("muted", Tokens.muted), ("pink", Tokens.pink), ("lime", Tokens.lime),
+        ("violet", Tokens.violet), ("sky", Tokens.sky), ("orange", Tokens.orange), ("yellow", Tokens.yellow), ("red", Tokens.red)]
     for (bn, bg) in backgrounds {
         for (tn, fg) in texts { #expect(fg.contrast(with: bg) >= 4.5, "\(tn) on \(bn) = \(fg.contrast(with: bg))") }
     }
 }
-/// Filled neon buttons, chips and speaker badges carry black labels.
-@Test func blackLabelsOnNeonFillsMeetAA() {
-    for fill in Tokens.speakerThreads + [Tokens.red] { #expect(Tokens.black.contrast(with: fill) >= 4.5) }
+/// Filled pills, cream and lime cards and speaker badges carry dark labels.
+@Test func darkLabelsOnLightFillsMeetAA() {
+    for fill in Tokens.speakerThreads + [Tokens.cream, Tokens.red] { #expect(Tokens.ink.contrast(with: fill) >= 4.5) }
+    #expect(Tokens.pinkDeep.contrast(with: Tokens.cream) >= 4.5)
 }
 @Test func speakerThreadsAreDistinctAndWrap() {
     #expect(Set(Tokens.speakerThreads.map { "\($0.r)\($0.g)\($0.b)" }).count == 6)

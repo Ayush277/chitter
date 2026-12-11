@@ -89,13 +89,20 @@ public struct SettingsView: View {
 
     public var body: some View {
         VStack(spacing: 10) {
+            HStack(spacing: 10) {
+                Mascot().frame(width: 46, height: 38)
+                Text("Settings").font(.display(27)).tracking(-0.8)
+                Spacer()
+                PopLabel("Catch every word. Keep what matters.", color: Tokens.muted.color)
+            }.padding(.horizontal, 4)
             tabBar
             page.frame(maxWidth: .infinity, maxHeight: .infinity)
-                .neonCard(Tokens.violet.color, radius: Tokens.Radius.panel)
+                .clipShape(RoundedRectangle(cornerRadius: Tokens.Radius.panel, style: .continuous))
+                .popCard(radius: Tokens.Radius.panel)
         }
         .padding(14)
-        .frame(width: 730, height: 560)
-        .neonRoot()
+        .frame(width: 730, height: 600)
+        .popRoot()
         .onAppear { m.refreshHealth() }
     }
 
@@ -105,13 +112,17 @@ public struct SettingsView: View {
                 let on = m.tab == id
                 Button { m.tab = id } label: {
                     VStack(spacing: 3) {
-                        Image(systemName: icon).font(.system(size: 15, weight: .semibold)).frame(height: 18).accessibilityHidden(true)
-                        Text(title).font(.system(size: 10.5, weight: .semibold, design: .rounded)).lineLimit(1).fixedSize()
+                        Image(systemName: icon).font(.system(size: 14, weight: .bold)).frame(height: 17).accessibilityHidden(true)
+                        Text(title).font(.system(size: 10.5, weight: .semibold)).lineLimit(1).fixedSize()
                     }
-                    .frame(maxWidth: .infinity).padding(.vertical, 7)
-                    .foregroundStyle(on ? Tokens.black.color : Tokens.textDim.color)
-                    .background(RoundedRectangle(cornerRadius: Tokens.Radius.small, style: .continuous).fill(on ? Tokens.cyan.color : Color.clear))
-                    .shadow(color: on ? Tokens.cyan.color.opacity(0.6) : .clear, radius: 8)
+                    .frame(maxWidth: .infinity).padding(.vertical, 6)
+                    .foregroundStyle(on ? Tokens.ink.color : Tokens.muted.color)
+                    .background(ZStack {
+                        if on {
+                            Capsule(style: .circular).fill(Color.black).offset(y: 3)
+                            Capsule(style: .circular).fill(Tokens.pink.color)
+                        }
+                    })
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -119,7 +130,7 @@ public struct SettingsView: View {
             }
         }
         .padding(5)
-        .background(RoundedRectangle(cornerRadius: Tokens.Radius.card, style: .continuous).fill(Tokens.raised.color))
+        .background(Capsule(style: .circular).fill(Tokens.raised.color))
     }
 
     @ViewBuilder var page: some View {
@@ -148,25 +159,27 @@ public struct SettingsView: View {
     /// The whole language setup at a glance: what they say, what you read, what you say, what they hear.
     var languageSummary: some View {
         func chip(_ t: String, strong: Bool = false) -> some View {
-            Text(t).font(.callout.weight(.semibold)).padding(.horizontal, 10).padding(.vertical, 3)
-                .background(Capsule(style: .circular).fill(strong ? Tokens.magenta.color : Tokens.raised.color))
-                .overlay(Capsule(style: .circular).strokeBorder(Tokens.cyan.color.opacity(strong ? 0 : 0.6), lineWidth: 1))
-                .shadow(color: strong ? Tokens.magenta.color.opacity(0.6) : .clear, radius: 6)
-                .foregroundStyle(strong ? Tokens.black.color : Tokens.text.color)
+            Text(t).font(.callout.weight(.bold)).padding(.horizontal, 11).padding(.vertical, 4)
+                .background(Capsule(style: .circular).fill(strong ? Tokens.ink.color : Tokens.cream.color))
+                .foregroundStyle(strong ? Tokens.lime.color : Tokens.ink.color)
         }
         func line(_ lead: String, _ from: String, _ verb: String, _ to: String) -> some View {
             HStack(spacing: 8) {
-                Text(lead).frame(width: 64, alignment: .leading); chip(from)
-                Image(systemName: "arrow.right").accessibilityHidden(true)
-                Text(verb); chip(to, strong: true)
-            }.foregroundStyle(Tokens.text.color).accessibilityElement(children: .combine)
+                Text(lead).font(.callout.weight(.semibold)).frame(width: 66, alignment: .leading); chip(from)
+                Image(systemName: "arrow.right").font(.callout.weight(.heavy)).accessibilityHidden(true)
+                Text(verb).font(.callout.weight(.semibold)); chip(to, strong: true)
+            }.foregroundStyle(Tokens.ink.color).accessibilityElement(children: .combine)
         }
-        return VStack(alignment: .leading, spacing: 8) {
-            line("They say", m.sourceLanguage == "auto" ? "Any language" : name(m.sourceLanguage), "Subtitles", name(m.targetLanguage))
-            line("You say", name(m.speakLanguage), "They hear", name(m.interpretTarget))
+        return HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 9) {
+                line("They say", m.sourceLanguage == "auto" ? "Any language" : name(m.sourceLanguage), "Subtitles", name(m.targetLanguage))
+                line("You say", name(m.speakLanguage), "They hear", name(m.interpretTarget))
+            }
+            Spacer(minLength: 0)
+            Mascot().frame(width: 84, height: 70)
         }
-        .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-        .neonCard(Tokens.cyan.color, fill: Tokens.black.color)
+        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+        .popCard(Tokens.pink.color, edge: Tokens.ink.color, lineWidth: 2, pop: true)
     }
 
     var interpretingTab: some View {
@@ -220,20 +233,26 @@ public struct SettingsView: View {
 
     var wordsTab: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Names and jargon").font(.headline)
+            Text("Names and jargon").font(.display(20)).tracking(-0.4)
             Text("One per line. Write a name to fix its spelling and keep it untranslated, or “heard => Correct” to fix something Chitter keeps mishearing.")
                 .font(.callout).foregroundStyle(.secondary)
             TextEditor(text: $m.wordList).font(.system(.body, design: .monospaced))
                 .scrollContentBackground(.hidden).padding(8)
-                .neonCard(Tokens.cyan.color, radius: Tokens.Radius.card, fill: Tokens.black.color)
+                .popCard(Tokens.ink.color)
                 .accessibilityLabel("Word list, one entry per line")
             Text("Example:  Chitter\n                  chit her => Chitter").font(.system(.caption, design: .monospaced)).foregroundStyle(.secondary)
         }.padding()
     }
 
     var languagesTab: some View {
+        VStack(spacing: 6) {
+            languageSummary.padding([.horizontal, .top], 18)
+            languageForm
+        }
+    }
+
+    var languageForm: some View {
         Form {
-            Section { languageSummary }
             Section("Calls") {
                 Toggle("Start automatically when a call begins (Zoom, Teams, Meet in any browser…)", isOn: $m.autoStart)
                 Toggle("Speak other people's foreign speech aloud in my language", isOn: $m.dub)
@@ -243,7 +262,7 @@ public struct SettingsView: View {
                 langPicker("Language being spoken", $m.sourceLanguage, auto: true)
                 langPicker("Show translation in", $m.targetLanguage)
                 LabeledContent("Show") {
-                    NeonSegmented("Subtitles show", options: SubtitleMode.allCases.map { ($0, $0.label) }, selection: $m.subtitleMode).frame(width: 340)
+                    PopSegmented("Subtitles show", options: SubtitleMode.allCases.map { ($0, $0.label) }, selection: $m.subtitleMode).frame(width: 340)
                 }
                 Picker("Write notes in", selection: $m.notesInMine) {
                     Text("My language").tag(true); Text("The meeting's own language").tag(false)
@@ -255,7 +274,7 @@ public struct SettingsView: View {
 
     var enginesTab: some View {
         ScrollView { VStack(alignment: .leading, spacing: 14) {
-            Text("Engines in use").font(.headline)
+            Text("Engines in use").font(.display(20)).tracking(-0.4)
             ForEach(m.health) { h in
                 HStack(spacing: 8) {
                     Circle().fill(color(h.level)).frame(width: 10, height: 10).accessibilityHidden(true)
@@ -264,13 +283,13 @@ public struct SettingsView: View {
             }
             Toggle("Use WhisperKit instead of Apple speech recognition (lower latency in my tests)", isOn: $m.preferWhisper)
             Divider()
-            Text("Optional cloud providers (bring your own key)").font(.headline)
+            Text("Optional cloud providers (bring your own key)").font(.display(17)).tracking(-0.3)
             Text("Off until you add a key. Order: Apple on-device → Ollama → these → offline fallback.").font(.caption).foregroundStyle(.secondary)
             ForEach(LLMEndpoint.presets, id: \.name) { e in keyRow(e.name, account: e.keychainAccount ?? e.name.lowercased()) }
             GroupBox("Custom OpenAI-compatible endpoint") {
                 VStack(alignment: .leading) {
-                    TextField("Base URL (e.g. https://api.openai.com/v1)", text: $m.customURL).neonField()
-                    TextField("Model", text: $m.customModel).neonField()
+                    TextField("Base URL (e.g. https://api.openai.com/v1)", text: $m.customURL).popField()
+                    TextField("Model", text: $m.customModel).popField()
                     keyRow("Custom endpoint", account: "custom")
                 }
             }
@@ -281,11 +300,11 @@ public struct SettingsView: View {
         HStack {
             Text(provider).frame(width: 120, alignment: .leading)
             if m.savedKeys.contains(account) {
-                Text("Key saved in Keychain ✓").foregroundStyle(Tokens.mint.color)
+                Text("Key saved in Keychain ✓").foregroundStyle(Tokens.lime.color)
                 Button("Remove") { m.removeKey(account: account) }
             } else {
                 SecureField("API key", text: Binding(get: { m.keyDrafts[account] ?? "" }, set: { m.keyDrafts[account] = $0 }))
-                    .neonField()
+                    .popField()
                 Button("Save") {
                     let a = NSAlert(); a.messageText = "Send text to \(provider)?"; a.informativeText = SettingsModel.disclosure(for: provider)
                     a.addButton(withTitle: "Use \(provider)"); a.addButton(withTitle: "Cancel")
@@ -328,13 +347,14 @@ public struct SettingsView: View {
     }
 
     var aboutTab: some View {
-        VStack(spacing: 8) {
-            Text("Chitter").font(.system(size: 28, design: .rounded).weight(.bold))
-            Text("Catch every word. Keep what matters.").foregroundStyle(.secondary)
-            Text("Version 0.1.0").font(.caption)
+        VStack(spacing: 10) {
+            Mascot().frame(width: 180, height: 150)
+            Text("CHITTER").font(.display(46)).tracking(-1.6)
+            Text("Catch every word. Keep what matters.").foregroundStyle(Tokens.muted.color)
+            PopLabel("Version 0.1.0", color: Tokens.lime.color)
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    func color(_ l: EngineHealth.Level) -> Color { switch l { case .ok: return Tokens.mint.color; case .warn: return Tokens.yellow.color; case .bad: return Tokens.red.color } }
+    func color(_ l: EngineHealth.Level) -> Color { switch l { case .ok: return Tokens.lime.color; case .warn: return Tokens.yellow.color; case .bad: return Tokens.red.color } }
     func label(_ l: EngineHealth.Level) -> String { switch l { case .ok: return "healthy"; case .warn: return "limited"; case .bad: return "unavailable" } }
 }

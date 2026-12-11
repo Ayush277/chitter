@@ -21,18 +21,16 @@ struct VoiceKnotView: View {
     var body: some View {
         VStack(spacing: 6) {
             ZStack {
-                Circle().stroke(Tokens.cyan.color.opacity(0.2), lineWidth: 6)
+                Circle().stroke(Tokens.cream.color.opacity(0.14), lineWidth: 7)
                 Circle().trim(from: 0, to: CGFloat(min(1, m.level * 12)))
-                    .stroke(Tokens.cyan.color, style: StrokeStyle(lineWidth: 6, lineCap: .round)).rotationEffect(.degrees(-90))
-                    .shadow(color: Tokens.cyan.color.opacity(0.9), radius: 6)
-                Circle().fill(m.active ? Tokens.magenta.color : Tokens.raised.color).padding(14)
-                    .shadow(color: m.active ? Tokens.magenta.color.opacity(0.9) : .clear, radius: 10)
-                Image(systemName: "mic.fill").foregroundStyle(m.active ? Tokens.black.color : Tokens.cyan.color)
-            }.frame(width: 64, height: 64).accessibilityHidden(true)
-            Text(m.state).font(.system(.caption, design: .rounded).weight(.semibold)).foregroundStyle(Tokens.text.color)
-            if !m.route.isEmpty { Text(m.route).font(.caption2).foregroundStyle(Tokens.textDim.color) }
+                    .stroke(Tokens.lime.color, style: StrokeStyle(lineWidth: 7, lineCap: .round)).rotationEffect(.degrees(-90))
+                Circle().fill(m.active ? Tokens.pink.color : Tokens.raised.color).padding(13)
+                Image(systemName: "mic.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(m.active ? Tokens.ink.color : Tokens.pink.color)
+            }.frame(width: 68, height: 68).accessibilityHidden(true)
+            Text(m.state).font(.system(.callout).weight(.bold)).foregroundStyle(Tokens.cream.color)
+            if !m.route.isEmpty { Text(m.route).font(.system(.caption2, design: .monospaced)).foregroundStyle(Tokens.muted.color) }
         }
-        .padding(12).neonCard(m.active ? Tokens.magenta.color : Tokens.cyan.color, radius: Tokens.Radius.panel, fill: Tokens.black.color.opacity(0.93))
+        .padding(14).popCard(Tokens.ink.color.opacity(0.96), radius: Tokens.Radius.panel, edge: m.active ? Tokens.pink.color : Tokens.cream.color.opacity(0.85), lineWidth: 2, pop: true)
         .padding(8)
         .accessibilityElement(children: .combine).accessibilityLabel("Interpreter. \(m.state). \(m.route)")
     }

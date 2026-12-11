@@ -201,7 +201,7 @@ Audio capture, call detection, voice-activity detection, search, storage, export
 ### 8.1 Size of the project (counted from the repo)
 | Metric | Value |
 |---|---|
-| Application code | **4,787 lines** in **51 files**, **9 modules** |
+| Application code | **4,906 lines** in **52 files**, **9 modules** |
 | Automated Swift tests | **499 lines**, **58 tests** |
 | Browser extension (code + tests) | **798 lines** of JavaScript, **16 browser checks** + a WebRTC smoke test |
 | Website | **361 lines** (HTML, CSS, JS), about **24 KB**, no framework |
@@ -212,7 +212,7 @@ Audio capture, call detection, voice-activity detection, search, storage, export
 | Commits | **21** |
 | Logged design decisions | **22** in `DECISIONS.md` |
 
-Lines per module: `EchoUI` 1,419 · `EchoApp` 1,144 · `EchoCore` 606 · `EchoAudio` 388 · `EchoVoice` 334 · `EchoASR` 283 · `EchoNotes` 281 · `EchoNet` 191 · `EchoLang` 141.
+Lines per module: `EchoUI` 1,540 · `EchoApp` 1,142 · `EchoCore` 606 · `EchoAudio` 388 · `EchoVoice` 334 · `EchoASR` 283 · `EchoNotes` 281 · `EchoNet` 191 · `EchoLang` 141.
 
 ### 8.2 Performance (one Mac: Apple silicon, macOS 27.0.1)
 | Metric | Result | Note |
@@ -322,6 +322,7 @@ Source on GitHub, Homebrew, a Chrome Web Store listing, demo videos, and posts i
 | 2026-11-25 | **First real-use bug fixed.** Extension crashed on Google Meet (Trusted Types); reproduced in a test, fixed, regression-tested. Added "caption my own voice" |
 | 2026-11-25 | **Videos, documentation and public release** on GitHub |
 | 2026-11-27 | **Live capture fixed.** A mistyped Core Audio key meant the desktop app had received no audio; after the fix, live subtitles and notes worked on audio played on the Mac |
+| 2026-12-11 | **New look.** Website rebuilt, and the app and extension restyled to match, with a mascot and an app icon |
 | 2026-11-27 | **Vertical reel.** A 70-second social-style explainer with timed captions, real app screens and an honest list of limits (`video/reel/`) |
 | 2026-11-27 | **Neon redesign.** Black theme with neon accents and rounded shapes across the app, extension, website, graphics and videos |
 | 2026-11-27 | **Meeting features.** Hands-free interpreting, interpreted lines in the transcript, display modes, live panel, voice and mic pickers, word list, notes language; extension rebuilt around one recogniser plus tab capture |

@@ -40,29 +40,31 @@ public struct LedgerView: View {
             }
             .scrollContentBackground(.hidden)
             .clipShape(RoundedRectangle(cornerRadius: Tokens.Radius.card, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Tokens.Radius.card, style: .continuous).strokeBorder(Tokens.cyan.color.opacity(0.35), lineWidth: 1).allowsHitTesting(false))
+            .overlay(RoundedRectangle(cornerRadius: Tokens.Radius.card, style: .continuous).strokeBorder(Tokens.cream.color.opacity(0.14), lineWidth: 1).allowsHitTesting(false))
             .padding([.horizontal, .bottom])
             .accessibilityLabel("Network requests")
             if m.shown.isEmpty { Text("No network requests yet.").foregroundStyle(.secondary).padding() }
         }
         .frame(minWidth: 820, minHeight: 420)
-        .neonRoot()
+        .popRoot()
         .onAppear { m.start() }.onDisappear { m.stop() }
     }
 
     @ViewBuilder var banner: some View {
         let zero = m.meetingBytes == 0
-        HStack(spacing: 12) {
+        HStack(spacing: 14) {
             Image(systemName: zero ? "checkmark.shield.fill" : "exclamationmark.triangle.fill")
-                .font(.title).foregroundStyle(zero ? Tokens.mint.color : Tokens.red.color).accessibilityHidden(true)
-            VStack(alignment: .leading) {
+                .font(.system(size: 30, weight: .bold)).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
                 Text(zero ? "Nothing left your Mac in this meeting" : "Meeting text was sent to: \(m.hosts.joined(separator: ", "))")
-                    .font(.system(.title3, design: .rounded).weight(.semibold))
-                Text("Meeting data sent: \(Self.bytes(m.meetingBytes))").font(.system(.callout, design: .monospaced))
+                    .font(.display(22)).tracking(-0.5)
+                Text("Meeting data sent: \(Self.bytes(m.meetingBytes))").font(.system(.callout, design: .monospaced).weight(.semibold))
             }
             Spacer()
+            Mascot().frame(width: 74, height: 62)
         }
-        .padding(14).neonCard(zero ? Tokens.mint.color : Tokens.red.color)
+        .foregroundStyle(Tokens.ink.color)
+        .padding(16).popCard(zero ? Tokens.lime.color : Tokens.red.color, edge: Tokens.ink.color, lineWidth: 2, pop: true)
         .accessibilityElement(children: .combine)
     }
     static func bytes(_ n: Int) -> String { n == 0 ? "0 bytes" : ByteCountFormatter.string(fromByteCount: Int64(n), countStyle: .file) }

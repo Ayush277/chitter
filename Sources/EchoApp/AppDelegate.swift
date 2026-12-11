@@ -64,7 +64,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         onboardingModel.requestAudio = { await Self.probeSystemAudio() }
         onboardingModel.playSample = { [weak self] in Task { await self?.session.playSample() } }
         onboardingModel.finish = { [weak self] in Prefs.onboarded = true; self?.onboardingWindow.close() }
-        settingsWindow = HostedWindow(title: "Chitter Settings", size: NSSize(width: 660, height: 500)) { [unowned self] in AnyView(SettingsView(model: self.settingsModel)) }
+        settingsWindow = HostedWindow(title: "Chitter Settings", size: NSSize(width: 730, height: 600)) { [unowned self] in AnyView(SettingsView(model: self.settingsModel)) }
         ledgerWindow = HostedWindow(title: "Privacy Ledger", size: NSSize(width: 900, height: 520)) { [unowned self] in AnyView(LedgerView(model: self.ledgerModel)) }
         onboardingWindow = HostedWindow(title: "Welcome to Chitter", size: NSSize(width: 600, height: 520)) { [unowned self] in AnyView(OnboardingView(model: self.onboardingModel, settings: self.settingsModel)) }
         callWatcher.onStart = { [weak self] info in Task { @MainActor in self?.session.callStarted(info) } }
@@ -124,7 +124,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor func snapshot(into dir: String) {
         for tab in ["languages", "interpreting", "words", "engines"] {
             settingsModel.tab = tab
-            save(SettingsView(model: settingsModel), NSSize(width: 730, height: 560), "settings-\(tab).png", into: dir)
+            save(SettingsView(model: settingsModel), NSSize(width: 730, height: 600), "settings-\(tab).png", into: dir)
         }
         save(session.livePanel.snapshotView(), NSSize(width: 340, height: 480), "live-panel.png", into: dir)
     }

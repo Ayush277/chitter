@@ -23,3 +23,4 @@
 2026-11-27 | If translation fails while interpreting, send nothing | Speaking untranslated words into a call is worse than silence
 2026-11-27 | Neon-on-black theme replaces the earlier palette, and the light appearance is removed | Requested redesign; one dark theme keeps every neon colour readable (contrast-tested)
 2026-11-27 | Settings tabs and segmented controls are custom views | The system versions can't take capsule shapes or the neon tint; menus, alerts, file dialogs, pop-up lists and window frames remain macOS's own
+2026-12-11 | App and extension adopt the website's palette and shapes, replacing the neon theme; system fonts, not the web fonts | One identity across site and app without downloading and bundling font files
