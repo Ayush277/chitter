@@ -24,7 +24,7 @@
 
 [![Chitter showcase video](docs/assets/showcase-thumb.png)](site/media/showcase.mp4)
 
-**▶ [Watch the showcase](site/media/showcase.mp4)** (38 s, music only, no voice) · **▶ [Narrated explainer](site/media/explainer.mp4)** (73 s, synthesized voice)
+**▶ [Watch the showcase](site/media/showcase.mp4)** (38 s, music only, no voice) · **▶ [Narrated explainer](site/media/explainer.mp4)** (72 s, synthesized voice)
 
 </div>
 

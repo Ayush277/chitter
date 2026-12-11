@@ -40,8 +40,8 @@ Chitter does four things:
 *These are ideas and reasoning, not measured facts.*
 
 - **Gap in the market:** most meeting-AI products are cloud-based, bot-based, or paid. A free, local-first, source-linked alternative is a clear position.
-- **Free core, paid extras (possible model):** keep the app free and open source; charge for managed team deployment, on-premise installs for regulated industries, custom vocabularies, and support.
-- **Distribution:** open source on GitHub, Homebrew, a Chrome Web Store listing, and demo videos.
+- **Free core, paid extras (possible model):** keep the app free; charge for managed team deployment, on-premise installs for regulated industries, custom vocabularies, and support.
+- **Distribution:** source on GitHub, Homebrew, a Chrome Web Store listing, and demo videos.
 - **Differentiators:** works with any call app, nothing leaves the device, notes you can verify, accessibility built in.
 - **Risks to be honest about:** recording-consent laws, dependence on Apple's and Chrome's on-device models, translation quality for less common languages, and platform permission changes.
 

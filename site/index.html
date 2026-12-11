@@ -3,155 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chitter — live subtitles, interpreting and meeting notes for Mac. Free.</title>
-<meta name="description" content="Chitter is free, open-source software that shows live subtitles for any call, speaks foreign speech aloud in your language, interprets your voice, and writes notes where every decision links to its source line. Mac app and Chrome extension. Local-first. No bot joins.">
-<meta property="og:title" content="Chitter — Catch every word. Keep what matters.">
-<meta property="og:description" content="Free, open-source live subtitles, interpreting and AI meeting notes for Mac. Nothing leaves your Mac by default.">
-<meta property="og:image" content="og.png"><meta property="og:type" content="website">
-<meta name="theme-color" content="#000000">
-<meta name="color-scheme" content="dark">
+<title>Chitter: live subtitles, voice-over and meeting notes for Mac</title>
+<meta name="description" content="Chitter is a free Mac app that shows live subtitles for calls, reads foreign speech aloud in your language and writes notes that link back to what was said. No bot joins.">
+<meta property="og:title" content="Chitter: catch every word, keep what matters">
+<meta property="og:description" content="Free live subtitles, voice-over and meeting notes for Mac. No bot joins your call.">
+<meta property="og:image" content="https://chitter-five.vercel.app/og.png"><meta property="og:type" content="website">
+<meta name="theme-color" content="#0D0B12">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist+Mono:wght@400..600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="sr" href="#main">Skip to content</a>
-<div class="wrap">
-<header>
-  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#00E5FF" stroke-width="3"/><path d="M8 16c3-8 5 8 8 0s5 8 8 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Chitter</a>
-  <nav aria-label="Main">
-    <a href="#watch">Watch</a><a href="#stack">Tech &amp; AI</a><a href="#privacy">Privacy</a><a href="#install">Install</a><a href="#faq">FAQ</a>
-    <label class="sr" for="lang">Language</label>
-    <select id="lang" aria-label="Language"><option value="en" selected>English</option><option value="es" disabled>Español (soon)</option><option value="zh" disabled>中文 (soon)</option><option value="ja" disabled>日本語 (soon)</option></select>
-  </nav>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="chit" viewBox="0 0 360 300">
+  <path d="M70 150C60 82 112 44 182 44s122 40 118 108c-3 66-56 100-122 100-16 0-31-2-45-6-14 18-36 28-64 30 14-14 20-28 19-44-11-20-16-48-18-82z" fill="#8B6CFF" stroke="#0D0B12" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M102 112c14-26 40-40 70-42" fill="none" stroke="#CDBFFF" stroke-width="13" stroke-linecap="round"/>
+  <path d="M68 152C56 66 112 18 182 18s128 48 118 134" fill="none" stroke="#0D0B12" stroke-width="30" stroke-linecap="round"/>
+  <path d="M68 152C56 66 112 18 182 18s128 48 118 134" fill="none" stroke="#DCFF4F" stroke-width="14" stroke-linecap="round"/>
+  <rect x="42" y="122" width="46" height="82" rx="22" fill="#DCFF4F" stroke="#0D0B12" stroke-width="9"/>
+  <rect x="280" y="122" width="46" height="82" rx="22" fill="#DCFF4F" stroke="#0D0B12" stroke-width="9"/>
+  <ellipse cx="146" cy="138" rx="13" ry="18" fill="#0D0B12"/><circle cx="151" cy="131" r="5" fill="#FFF6EC"/>
+  <ellipse cx="224" cy="138" rx="13" ry="18" fill="#0D0B12"/><circle cx="229" cy="131" r="5" fill="#FFF6EC"/>
+  <circle cx="120" cy="172" r="13" fill="#FF5DB1"/><circle cx="250" cy="172" r="13" fill="#FF5DB1"/>
+  <path d="M146 184q10-16 20 0t20 0t20 0t20 0" fill="none" stroke="#0D0B12" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="brandmark" viewBox="0 0 360 300" aria-hidden="true"><use href="#chit"/></svg>CHITTER</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#watch">Watch</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="pill pink" href="#get">Get Chitter <span aria-hidden="true">↗</span></a>
+  </div>
 </header>
+
 <main id="main">
-<div class="hero">
-  <div>
-    <p class="tag">Free · open source · no bot</p>
-    <h1>Catch every word. Keep what matters.</h1>
-    <p class="lede">Live subtitles for any call, foreign speech spoken to you in your language, your voice interpreted into the meeting, and notes where every decision points to the exact line it came from.</p>
-    <div class="btns"><a class="btn primary" href="#install">Download for Mac</a><a class="btn ghost" href="https://github.com/Ayush277/chitter">View on GitHub</a></div>
-    <p style="font-size:14px;opacity:.8">Mac app (macOS 14.4+) · Chrome extension (Windows, Linux, ChromeOS, Mac)</p>
+<section class="hero" id="top">
+  <div class="glow" aria-hidden="true"></div>
+  <p class="badge"><b aria-hidden="true"></b>Free · on your Mac · no bot</p>
+  <h1 class="giant">CHITTER</h1>
+  <div class="stage">
+    <div class="sticker"><strong>0 bytes</strong><span>sent by default</span></div>
+    <svg class="hero-mascot" viewBox="0 0 360 300" role="img" aria-label="Chitter mascot: a speech bubble wearing headphones"><use href="#chit"/></svg>
   </div>
-  <div class="art" aria-hidden="true">
-    <svg class="wave" viewBox="0 0 240 90" preserveAspectRatio="none"><g id="bars"></g></svg>
-    <div class="stitchin"><p>“Let's move the release to March.”</p><p>“Priya will update the privacy policy.”</p><p>“Agreed, first of March.”</p></div>
-    <div class="card notescard"><strong>Decisions</strong><br>Release moves to March 1 · <span style="font-family:var(--mono);font-size:13px">L2</span></div>
+  <p class="lede">Live subtitles for your calls, a voice that reads other languages to you in yours, and notes that show where every decision came from.</p>
+  <div class="actions">
+    <a class="pill pink" href="#get">Get it for Mac <span aria-hidden="true">↗</span></a>
+    <a class="pill cream" href="#watch">Watch the demo</a>
   </div>
-</div>
-<hr class="stitch">
-
-<section id="watch" aria-labelledby="watch-h"><p class="tag">Watch</p><h2 id="watch-h">See how it works</h2>
-<div class="grid">
-<figure class="card vid"><video controls preload="none" poster="media/showcase.png?v=2" aria-label="Chitter showcase video, 38 seconds, music only"><source src="media/showcase.mp4?v=2" type="video/mp4"></video><figcaption><strong>Showcase</strong> · 38 s · music only</figcaption></figure>
-<figure class="card vid"><video controls preload="none" poster="media/explainer.png?v=2" aria-label="Chitter explainer video with a synthesized voiceover, 73 seconds"><source src="media/explainer.mp4?v=2" type="video/mp4"></video><figcaption><strong>Explainer</strong> · 73 s · synthesized voice</figcaption></figure></div>
-<p style="font-size:14px;opacity:.8">Animated illustrations built from the app's real output, not screen recordings. The subtitle translation shown is illustrative.</p></section>
-<hr class="stitch">
-
-<section aria-labelledby="ribbon-h"><p class="tag">1 · Live Ribbon</p><h2 id="ribbon-h">Subtitles for anything your Mac plays</h2>
-  <p>Zoom, Meet, a YouTube lecture, a podcast. A slim ribbon appears when someone speaks, fades after three quiet seconds, and goes see-through when you hover. A thread under each line grows as the sentence completes.</p>
-  <div class="screen" role="img" aria-label="Animated demo: a subtitle ribbon shows an English sentence with a Spanish translation beneath it"><div class="ribbon"><div class="o">Welcome everyone to the weekly planning meeting.</div><div class="t">Les damos la bienvenida a la reunión semanal.</div><div class="u"></div></div></div>
-  <p style="font-size:14px;opacity:.8">Illustration. Translation needs the Apple language pack, Ollama, or an API key you add.</p>
 </section>
-<hr class="stitch">
 
-<section aria-labelledby="auto-h"><p class="tag">Starts by itself</p><h2 id="auto-h">Pops up when a call begins</h2>
-<div class="grid"><div class="card"><img src="img/auto.svg" width="48" height="48" alt=""><h3>Call detection</h3><p>Chitter notices when Zoom, Teams, FaceTime, Slack, Discord, or a Meet or Teams tab in any browser opens your microphone, and wakes up. It ends and writes the notes when the call ends. A brief mute doesn't hang up the meeting.</p></div>
-<div class="card"><img src="img/voice.svg" width="48" height="48" alt=""><h3>Voice-over</h3><p>When someone speaks another language, Chitter translates each finished sentence and says it in your language, using the best voice installed on your computer. It speeds up slightly, then skips old lines, instead of falling behind. Speak a different language mid-call and it follows.</p></div>
-<div class="card"><img src="img/chrome.svg" width="48" height="48" alt=""><h3>Chrome extension</h3><p>The same subtitles, voice-over and notes for Meet, Teams, Zoom web and others, on Windows, Linux, ChromeOS and Mac. It uses Chrome's built-in on-device AI and sends nothing anywhere.</p></div></div></section>
-<hr class="stitch">
-
-<section aria-labelledby="int-h"><p class="tag">2 · Interpret</p><h2 id="int-h">Hold right ⌥ and speak your language</h2>
-<div class="grid"><div class="card"><h3>Your voice, their language</h3><p>Chitter recognises what you say, translates it, and speaks it into the call through the free BlackHole 2ch virtual microphone. Your real mic comes back the moment it finishes, and when you quit.</p></div>
-<div class="card"><h3>Free voices</h3><p>Uses the built-in macOS voices. No voice cloning in v0.1, and no account. In our test a 6-second sentence took 1.7 s to recognise and voice, before translation time.</p></div></div>
-</section>
-<hr class="stitch">
-
-<section aria-labelledby="thr-h"><p class="tag">3 · Pull the Thread</p><h2 id="thr-h">Every conclusion points to its source</h2>
-<p>Hover or focus a note. A thread is drawn to the line it came from.</p>
-<div class="thread" id="thread">
-  <div class="lines card" id="lines">
-    <p data-l="1"><b>L1</b>Let's start with the launch date.</p>
-    <p data-l="2"><b>L2</b>I think we should move the release to the first of March because testing is not finished.</p>
-    <p data-l="3"><b>L3</b>I will ask the design team to finish the onboarding screens by next Wednesday.</p>
-    <p data-l="4"><b>L4</b>Priya needs to update the privacy policy before launch.</p>
-  </div>
-  <ul class="items card" id="items" aria-label="Notes">
-    <li tabindex="0" data-lines="2"><strong>Decision:</strong> release moves to March 1 <small>(L2)</small></li>
-    <li tabindex="0" data-lines="3"><strong>Action:</strong> design team finishes onboarding screens, by next Wednesday <small>(L3)</small></li>
-    <li tabindex="0" data-lines="4"><strong>Action:</strong> Priya updates the privacy policy <small>(L4)</small></li>
+<section class="stats" aria-label="Key numbers">
+  <ul class="wrap">
+    <li><strong>2–3.4s</strong><span>to translate a sentence*</span></li>
+    <li><strong>$0</strong><span>to run</span></li>
+    <li><strong>5</strong><span>languages tested live</span></li>
+    <li><strong>0</strong><span>accounts needed</span></li>
   </ul>
-  <svg id="threadsvg" aria-hidden="true"><path id="tpath" pathLength="1" d=""/></svg>
-</div>
-<p style="font-size:14px;opacity:.8">Sample meeting, notes written by Apple's on-device model on a Mac.</p>
+  <p class="wrap note">*After the sentence is recognised, measured with speech played on a Mac.</p>
 </section>
-<hr class="stitch">
 
-<section id="stack" aria-labelledby="stack-h"><p class="tag">Tech &amp; AI</p><h2 id="stack-h">What it's made of, and where AI is used</h2>
-<div class="card" style="overflow-x:auto"><table><caption class="sr">Technology and where it is used</caption><thead><tr><th>Part</th><th>Technology</th><th>Used for</th></tr></thead><tbody>
-<tr><td>Mac app</td><td>Swift 6, SwiftUI, AppKit</td><td>Menu bar, ribbon, notes window, settings</td></tr>
-<tr><td>Hearing calls</td><td>Core Audio, AVFoundation</td><td>Listens to the Mac's sound; detects which app is in a call</td></tr>
-<tr><td>Extension</td><td>JavaScript, Manifest V3, WebRTC</td><td>Hears the call, or any tab, in the browser</td></tr>
-<tr><td>Storage</td><td>Plain files, SQLite search</td><td>Meetings you own; misspelling-tolerant search</td></tr>
-<tr><td>Website</td><td>HTML, CSS, JavaScript</td><td>This page, about 20 KB, no framework</td></tr></tbody></table></div>
-<h3 style="margin-top:28px"><img src="img/ai.svg" width="36" height="36" alt="" style="vertical-align:middle"> Where AI is used</h3>
-<div class="card" style="overflow-x:auto"><table><caption class="sr">AI components</caption><thead><tr><th>Job</th><th>Model</th><th>Runs</th></tr></thead><tbody>
-<tr><td>Speech to text</td><td>Apple SpeechAnalyzer · Whisper · Chrome on-device speech</td><td>On your device</td></tr>
-<tr><td>Language detection</td><td>Whisper · Chrome LanguageDetector</td><td>On your device</td></tr>
-<tr><td>Translation</td><td>Apple Translation · Apple on-device model · Chrome Translator</td><td>On your device</td></tr>
-<tr><td>Notes</td><td>Apple on-device model · Chrome Gemini Nano · optional Ollama or your own key</td><td>On your device by default</td></tr>
-<tr><td>Voice</td><td>System speech synthesis</td><td>On your device</td></tr></tbody></table></div>
-<p>Notes must cite transcript lines, and Chitter drops any item that cites a line that doesn't exist, so the model can't invent its sources.</p>
-<p><img src="img/architecture.svg" alt="Architecture diagram: call audio, capture, hear, translate, speak, with notes, meeting folder and privacy ledger" style="width:100%;height:auto;border-radius:22px"></p></section>
-<hr class="stitch">
+<div class="band" aria-label="Catch every word. Keep what matters."><div aria-hidden="true"><span>Catch every word</span><i aria-hidden="true">✦</i><span>Keep what matters</span><i aria-hidden="true">✦</i><span>No bot joins your call</span><i aria-hidden="true">✦</i><span>Runs on your Mac</span><i aria-hidden="true">✦</i><span>Catch every word</span><i aria-hidden="true">✦</i><span>Keep what matters</span><i aria-hidden="true">✦</i><span>No bot joins your call</span><i aria-hidden="true">✦</i><span>Runs on your Mac</span><i aria-hidden="true">✦</i></div></div>
 
-<section id="privacy" aria-labelledby="priv-h"><p class="tag">4 · Privacy Ledger</p><h2 id="priv-h">See every byte that leaves</h2>
-<div class="card"><p class="banner">Nothing left your Mac in this meeting</p>
-<table><caption class="sr">Example privacy ledger</caption><thead><tr><th>Time</th><th>Host</th><th>Why</th><th>Meeting data</th></tr></thead>
-<tbody><tr><td>—</td><td>—</td><td>No requests during this meeting</td><td>0 bytes</td></tr></tbody></table>
-<p style="font-size:14px;margin-bottom:0">Meeting data sent: <strong>0 bytes</strong>. If you add a cloud key, each request shows up here with its host and size. No analytics. No accounts. No Chitter servers.</p></div>
+<section class="sec cream-bg" id="about">
+  <div class="wrap split">
+    <div>
+      <p class="label">About Chitter</p>
+      <h2>Not a bot.<br>A listener on<br>your Mac.</h2>
+      <p class="big">Chitter hears what your Mac plays, so it works with Meet, Zoom, Teams or a video, without joining the call as a guest.</p>
+      <ul class="chips">
+        <li>No bot</li><li>On-device AI</li><li>No account</li><li>Saved as plain files</li>
+      </ul>
+      <a class="pill ink" href="#how">How it works <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="panel pink-bg dots">
+      <figcaption>The live panel · demo data</figcaption>
+      <img src="img/live-panel.png" width="680" height="960" loading="lazy" alt="Chitter's live panel showing sentences in Spanish and German with their English translations">
+    </figure>
+  </div>
 </section>
-<hr class="stitch">
 
-<section aria-labelledby="cost-h"><p class="tag">5 · Cost</p><h2 id="cost-h">The receipt</h2>
-<div class="receipt" role="img" aria-label="Receipt: all items zero dollars, total 0 dollars 00 cents">
-<div><span>Live subtitles</span><span>$0.00</span></div><div><span>Interpreting</span><span>$0.00</span></div><div><span>Meeting notes</span><span>$0.00</span></div><div><span>Search &amp; export</span><span>$0.00</span></div><div><span>Account</span><span>none</span></div>
-<div class="total"><span>Total</span><span>$0.00</span></div></div>
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">Features</p><h2>Three jobs.<br>One quiet app.</h2></div>
+      <p>Hear it, answer it, remember it. All three start with speech recognition on your Mac.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <p class="label pink">01 · Understand</p>
+        <h3>Subtitles and voice-over</h3>
+        <ul><li>Original and translation on screen</li><li>Detects the language sentence by sentence</li><li>Can read the translation aloud</li></ul>
+      </article>
+      <article class="card">
+        <p class="label lime">02 · Speak <em>Beta</em></p>
+        <h3>Your words, their language</h3>
+        <ul><li>Hold right ⌥ and talk, or go hands-free</li><li>Sends the translation through a virtual mic</li><li>Not yet tried on a real call</li></ul>
+      </article>
+      <article class="card">
+        <p class="label violet">03 · Remember</p>
+        <h3>Notes you can check</h3>
+        <ul><li>Summary, decisions and action items</li><li>Each one links to the line it came from</li><li>Export to Markdown, Word or subtitles</li></ul>
+      </article>
+    </div>
+    <figure class="shot">
+      <img src="img/notes.png" width="2360" height="1280" loading="lazy" alt="Chitter's notes window: a thread connects a decision to the sentence in the transcript it came from">
+      <figcaption>Select a decision and a thread leads to the sentence behind it. Demo data.</figcaption>
+    </figure>
+  </div>
 </section>
-<hr class="stitch">
 
-<section aria-labelledby="cmp-h"><p class="tag">6 · Compatibility</p><h2 id="cmp-h">What runs where</h2>
-<div class="card" style="overflow-x:auto"><table><caption class="sr">Compatibility</caption><thead><tr><th>macOS</th><th>Speech</th><th>Notes</th><th>Status</th></tr></thead><tbody>
-<tr><td>Mac app, macOS 26+</td><td>Apple on-device</td><td>Apple on-device model</td><td>Built and run on macOS 27</td></tr>
-<tr><td>14.4 – 25</td><td>WhisperKit</td><td>Ollama or extractive</td><td>Designed for; not yet tested on real hardware</td></tr>
-<tr><td>Chrome 139+ (Windows, Linux, ChromeOS, Mac)</td><td>Chrome on-device</td><td>Chrome Gemini Nano</td><td>Logic and a WebRTC test pass; real-call testing in progress</td></tr>
-<tr><td>Intel Macs</td><td colspan="3">Not tested</td></tr></tbody></table></div>
+<section class="sec pink-bg ink-text" id="how">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">How it works</p><h2>Three steps.<br>No setup call.</h2></div>
+      <p>Install once. After that, Chitter can start by itself when a call begins.</p>
+    </div>
+    <ol class="steps">
+      <li class="step light"><p class="label">Step 01</p><h3>Install</h3><p>Build the app from GitHub, open it, and allow audio recording when macOS asks.</p></li>
+      <li class="step dark"><p class="label">Step 02</p><h3>Join your call</h3><p>Use your usual call app. Subtitles appear over it, with a side panel if you want one.</p></li>
+      <li class="step light"><p class="label">Step 03</p><h3>Keep the notes</h3><p>When the call ends, read the summary and check any line against the transcript.</p></li>
+    </ol>
+  </div>
 </section>
-<hr class="stitch">
 
-<section id="install" aria-labelledby="inst-h"><p class="tag">7 · Install</p><h2 id="inst-h">Install</h2>
-<h3>Chrome extension</h3>
-<p>Open <code>chrome://extensions</code>, switch on Developer mode, choose <strong>Load unpacked</strong>, and select the <code>extension</code> folder from the <a href="https://github.com/Ayush277/chitter">repository</a>. Then reload your call tab.</p>
-<h3>Mac app: Homebrew</h3>
-<div class="copy"><code>brew install --cask Ayush277/chitter/chitter</code><button type="button" data-copy="brew install --cask Ayush277/chitter/chitter">Copy</button></div>
-<h3>Mac app: download</h3>
-<p>Get <code>Chitter-0.1.0.dmg</code> from the <a href="https://github.com/Ayush277/chitter/releases">Releases page</a>, drag it to Applications, then verify it:</p>
-<div class="copy"><code>shasum -a 256 ~/Downloads/Chitter-0.1.0.dmg</code><button type="button" data-copy="shasum -a 256 ~/Downloads/Chitter-0.1.0.dmg">Copy</button></div>
-<p>Chitter isn't notarized yet (no paid Apple developer account). On first launch, right-click the app and choose Open, or run:</p>
-<div class="copy"><code>xattr -dr com.apple.quarantine /Applications/Chitter.app</code><button type="button" data-copy="xattr -dr com.apple.quarantine /Applications/Chitter.app">Copy</button></div>
+<section class="sec" id="watch">
+  <div class="wrap center">
+    <p class="label">Watch</p>
+    <h2>See it in 72 seconds.</h2>
+    <div class="video">
+      <video controls preload="none" poster="media/explainer.png?v=2" aria-label="Chitter explainer video with a synthesized voice, 72 seconds"><source src="media/explainer.mp4?v=3" type="video/mp4"></video>
+    </div>
+    <p class="small">An animated illustration with a computer voice, not a screen recording. <a href="media/showcase.mp4?v=3">Prefer no voice? Watch the 38-second version.</a></p>
+  </div>
 </section>
-<hr class="stitch">
 
-<section id="faq" aria-labelledby="faq-h"><p class="tag">8 · FAQ</p><h2 id="faq-h">Questions</h2>
-<details><summary>Does a bot join my meeting?</summary><p>No. Chitter listens to your Mac's audio output directly. Tell people you're transcribing; laws differ and many places require everyone's consent.</p></details>
-<details><summary>What leaves my Mac?</summary><p>By default, nothing about your meetings. If you add a cloud API key, transcript text (never audio) goes to that provider, and the Privacy Ledger lists each request.</p></details>
-<details><summary>Is it really free?</summary><p>Yes. Speech, translation and notes use on-device tools. Optional cloud providers are bring-your-own-key; free tiers may rate-limit and Chitter then falls back to the next engine.</p></details>
-<details><summary>How is it different from other meeting-AI tools?</summary><p>No bot joins, nothing leaves your device by default, notes cite the transcript line they came from, foreign speech is spoken aloud in your language, and meetings are plain files you can open in Obsidian. A Privacy Ledger lists every network request.</p></details>
-<details><summary>What doesn't it do yet?</summary><p>No paid voice cloning (the Mac app can use your macOS Personal Voice, which hasn't been tested yet), no speaker names, no cloud sync, and no native Windows app (the Chrome extension covers browser calls on Windows). The Mac app's live subtitles work on audio the Mac plays; testing in real calls, and of the extension, is still in progress. Everything unverified is listed in the repository's progress log.</p></details>
+<section class="sec cream-bg" id="status">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">Where it stands</p><h2>Tested honestly.</h2></div>
+      <p>Chitter is a young project. Here is what has been run for real, and what has not.</p>
+    </div>
+    <div class="status">
+      <div class="box yes"><h3>Tested on a Mac</h3><ul><li>Live subtitles from audio the Mac plays</li><li>Translation from German, Chinese, French and Spanish</li><li>Notes with links to their source lines</li></ul></div>
+      <div class="box no"><h3>Still to test</h3><ul><li>A call with another person</li><li>Speaking into a call with a real microphone</li><li>Starting by itself when a real call begins</li><li>The Chrome extension inside a browser</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap narrow">
+    <p class="label">FAQ</p>
+    <h2>Short answers.</h2>
+    <details><summary>Is it free?</summary><p>Yes. Speech, translation and notes run on your Mac. You can add your own cloud AI key, but you don't need one.</p></details>
+    <details><summary>Which Mac do I need?</summary><p>macOS 14.4 or later. Apple's on-device translation and notes need macOS 26 with Apple Intelligence.</p></details>
+    <details><summary>Windows or Linux?</summary><p>There is a Chrome extension in beta. It has not yet been tested inside a real browser install.</p></details>
+    <details><summary>Do I need to tell people on the call?</summary><p>Yes. Laws differ, and many places require everyone's consent before you transcribe.</p></details>
+    <p class="small">Curious how it is built? Read the <a href="https://github.com/Ayush277/chitter/blob/main/docs/ARCHITECTURE.md">architecture</a> and <a href="https://github.com/Ayush277/chitter/blob/main/docs/TECH_STACK.md">tech stack</a> on GitHub.</p>
+  </div>
 </section>
 </main>
-<footer><hr class="stitch" style="margin-top:0"><p>Chitter · built by <a href="https://github.com/Ayush277">Ayush Kumar</a></p></footer>
-</div>
-<script src="app.js" defer></script>
+
+<footer class="lime-bg ink-text">
+  <div class="wrap">
+    <div class="cta pink-bg" id="get">
+      <div class="cta-copy">
+        <p class="label">Get Chitter</p>
+        <h2>Try it on your next call.</h2>
+        <div class="copy"><code>git clone https://github.com/Ayush277/chitter.git &amp;&amp; cd chitter &amp;&amp; scripts/build.sh &amp;&amp; open build/Chitter.app</code><button type="button" data-copy="git clone https://github.com/Ayush277/chitter.git &amp;&amp; cd chitter &amp;&amp; scripts/build.sh &amp;&amp; open build/Chitter.app">Copy</button></div>
+        <p class="small">Needs Apple's Command Line Tools. The app isn't notarised, so right-click it and choose Open the first time.</p>
+        <a class="pill cream" href="https://github.com/Ayush277/chitter">View on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <svg class="cta-mascot" viewBox="0 0 360 300" aria-hidden="true"><use href="#chit"/></svg>
+    </div>
+    <div class="foot">
+      <a class="brand" href="#top"><svg class="brandmark" viewBox="0 0 360 300" aria-hidden="true"><use href="#chit"/></svg>CHITTER</a>
+      <p>Catch every word. Keep what matters.</p>
+      <p>Built by <a href="https://github.com/Ayush277">Ayush Kumar</a></p>
+    </div>
+    <p class="wordmark" aria-hidden="true">CHITTER</p>
+  </div>
+</footer>
+<script src="app.js"></script>
 </body>
 </html>

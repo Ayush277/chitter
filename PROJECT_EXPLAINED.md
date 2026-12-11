@@ -204,7 +204,7 @@ Audio capture, call detection, voice-activity detection, search, storage, export
 | Application code | **4,787 lines** in **51 files**, **9 modules** |
 | Automated Swift tests | **499 lines**, **58 tests** |
 | Browser extension (code + tests) | **798 lines** of JavaScript, **16 browser checks** + a WebRTC smoke test |
-| Website | **274 lines** (HTML, CSS, JS), about **25 KB**, no framework |
+| Website | **361 lines** (HTML, CSS, JS), about **24 KB**, no framework |
 | Documentation | **739+ lines** of Markdown |
 | Interface strings | **97** in a localisation catalog (English complete; 4 more languages scaffolded for review) |
 | Scripts | **10** (build, test, package, benchmark, fixtures, release) |
@@ -293,7 +293,7 @@ Most meeting-AI products are **cloud-based**, **bot-based** or **paid**. A free,
 | **Education and accessibility plans** | Discounted plans for schools and non-profits |
 
 ### 10.5 Go-to-market ideas
-Open source on GitHub, Homebrew, a Chrome Web Store listing, demo videos, and posts in accessibility, language-learning and privacy communities.
+Source on GitHub, Homebrew, a Chrome Web Store listing, demo videos, and posts in accessibility, language-learning and privacy communities.
 
 ### 10.6 Risks (be honest about these)
 - **Recording-consent laws** vary; users must tell participants they are transcribing.
@@ -396,7 +396,7 @@ Open source on GitHub, Homebrew, a Chrome Web Store listing, demo videos, and po
 > Built an on-device, privacy-first system (desktop app + browser extension) that subtitles, translates, speaks and summarises calls in real time, with AI notes you can verify, at $0 running cost.
 
 ### 12.4 LinkedIn "About" paragraph
-> I'm a software engineer who built Chitter, an open-source assistant for calls. It listens to your computer's audio, shows live subtitles, speaks foreign languages aloud in yours, and writes meeting notes where every decision links to the exact sentence it came from. Everything runs on your own device, so nothing about your meetings goes to a cloud service. I designed the architecture (a streaming pipeline with fallback chains and a single audited network gateway), implemented a desktop app and a browser extension, and measured accuracy, latency and stability. I care about privacy, accessibility and making AI output checkable instead of trusted.
+> I'm a software engineer who built Chitter, a free assistant for calls, with its source on GitHub. It listens to your computer's audio, shows live subtitles, speaks foreign languages aloud in yours, and writes meeting notes where every decision links to the exact sentence it came from. Everything runs on your own device, so nothing about your meetings goes to a cloud service. I designed the architecture (a streaming pipeline with fallback chains and a single audited network gateway), implemented a desktop app and a browser extension, and measured accuracy, latency and stability. I care about privacy, accessibility and making AI output checkable instead of trusted.
 
 ---
 
@@ -460,7 +460,7 @@ The 1.5 s first-subtitle target was missed (2.0 s with Whisper, 4.1 s with Apple
 The capture layer is the only platform-specific part. I already built a browser version that covers Windows and Linux for web calls. A Windows client would need loopback audio capture and a Windows speech stack, reusing the notes logic, validation rules and file format.
 
 **"How would you make money from it?"**
-Keep the app free and open source; sell managed team deployment, on-premise installs and support to regulated industries, plus education and accessibility plans. These are ideas, not validated.
+Keep the app free; sell managed team deployment, on-premise installs and support to regulated industries, plus education and accessibility plans. These are ideas, not validated.
 
 **"What would you do next?"**
 Verify real-call capture on more machines, ship the extension through the Chrome Web Store, speed up voice-over with installed translation packs, and build a Windows client.

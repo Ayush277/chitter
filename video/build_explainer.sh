@@ -2,7 +2,7 @@
 # Builds the animated explainer: narration (macOS `say`) -> timed HTML -> MP4 (WebKit frames + music + voice).
 set -e
 cd "$(dirname "$0")"
-python3 make_narration.py "${1:-Samantha}"
+python3 make_narration.py "${1:-Rishi}"
 python3 - <<'PY'
 import json
 sc=json.load(open("explainer/scenes.json"))

@@ -1,6 +1,6 @@
 {
- "duration": 72.855,
- "voice": "saved narration",
+ "duration": 72.332,
+ "voice": "Rishi",
  "scenes": [
   {
    "start": 1.0,
@@ -46,9 +46,9 @@
   },
   {
    "start": 62.393,
-   "speech": 9.262,
-   "end": 72.855,
-   "text": "It's free and open source, with a Mac app, and a Chrome extension for Windows and Linux. Chitter. Catch every word. Keep what matters."
+   "speech": 8.74,
+   "end": 72.332,
+   "text": "It's free to use, with a Mac app, and a Chrome extension for Windows and Linux. Chitter. Catch every word. Keep what matters."
   }
  ]
 }

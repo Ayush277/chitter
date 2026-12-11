@@ -3,7 +3,7 @@
 explainer/narration.wav + explainer/scenes.json so the animation is timed to the real speech."""
 import subprocess, wave, json, pathlib, sys
 out = pathlib.Path(__file__).parent / "explainer"; out.mkdir(exist_ok=True)
-VOICE = sys.argv[1] if len(sys.argv) > 1 else "Samantha"
+VOICE = sys.argv[1] if len(sys.argv) > 1 else "Rishi"
 RATE = "172"
 SCENES = [
  ("You join a call, and someone starts speaking a language you don't understand."),
@@ -13,7 +13,7 @@ SCENES = [
  ("You see live subtitles with the translation underneath, and hear a natural voice in English, even if the speaker switches language halfway through."),
  ("When the call ends, Chitter turns the transcript into notes. Every decision links to the exact line it came from, so you can always check the source."),
  ("Your privacy stays yours. Everything runs on your device, and a ledger shows that nothing left your Mac."),
- ("It's free and open source, with a Mac app, and a Chrome extension for Windows and Linux. Chitter. Catch every word. Keep what matters."),
+ ("It's free to use, with a Mac app, and a Chrome extension for Windows and Linux. Chitter. Catch every word. Keep what matters."),
 ]
 LEAD, GAP, TAIL = 1.0, 0.9, 1.2        # silence before the first line, between lines, after the last
 rate = 44100
